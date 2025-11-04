@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperCar Showcase with Controls</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    section {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    section video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(60%);
+      z-index: -1;
+      transition: opacity 0.6s ease;
+    }
+
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .content h1 {
+      font-size: 3.5em;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .content p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #ddd;
+    }
+
+    /* 🔘 Tombol suara global */
+    #soundBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(0, 0, 0, 0.6);
+      border: none;
+      color: white;
+      font-size: 1.1em;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      z-index: 99;
+      transition: 0.3s;
+    }
+
+    #soundBtn:hover {
+      background: rgba(255, 255, 255, 0.8);
+      color: black;
+    }
+
+    /* 🎬 Tombol Play/Pause per video */
+    .control-btn {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      background: rgba(0, 0, 0, 0.6);
+      border: none;
+      color: white;
+      font-size: 1em;
+      padding: 10px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 10;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.8);
+      color: black;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 1.2em;
+      opacity: 0.7;
+      animation: bounce 1.5s infinite;
+    }
+
+    /* 🚗 Logo pojok kiri atas */
+    .logo {
+      position: fixed;
+      top: 20px;
+      left: 25px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .logo span {
+      color: white;
+      font-weight: 600;
+      font-size: 1.3em;
+      letter-spacing: 1px;
+    }
+
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translate(-50%, -55%);}
+      to {opacity: 1; transform: translate(-50%, -50%);}
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -10px); }
+    }
+
+    @media (max-width: 768px) {
+      .content h1 { font-size: 2em; }
+      .content p { font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+
+    <div class="logo">
+    <img src="logo.png" alt="Car Logo">
+    <span>CarRental</span>
+  </div>
+
+  <!-- 🏎️ Mobil 1 -->
+  <section>
+    <video autoplay muted loop>
+      <source src="vic.mp4" type="video/mp4">
+    </video>
+    <div class="content">
+      <h1>what is carrental?</h1>
+      <p>Beliau adalah penggemar mobil,sehingga
+        dia membuat mobil rental supaya memperkenalkan mobil mewah import premium
+      </p>
+    </div>
+    <button class="control-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+    <div class="scroll-down"><i class="fa-solid fa-chevron-down"></i></div>
+  </section>
+
+  <!-- 🏎️ Mobil 2 -->
+  <section>
+    <video autoplay muted loop>
+      <source src="dak.mp4" type="video/mp4">
+    </video>
+    <button class="control-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+    <div class="scroll-down"><i class="fa-solid fa-chevron-down"></i></div>
+  </section>
+
+  <!-- 🏎️ Mobil 3 -->
+  <section>
+    <video autoplay muted loop>
+      <source src="tos.mp4" type="video/mp4">
+    </video>
+    <button class="control-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+  </section>
+
+  <!-- 🏎️ Mobil 4 -->
+  <section>
+    <video autoplay muted loop>
+      <source src="PinDown.io_@carsnewcarcars_1762233593.mp4" type="video/mp4">
+    </video>
+    <button class="control-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+  </section>
+
+
+  <!-- 🏎️ Mobil 5 -->
+  <section>
+    <video autoplay muted loop>
+      <source src="PinDown.io_@ihatemidgets24_1762233660.mp4" type="video/mp4">
+    </video>
+    <button class="control-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+  </section>
+
+
+  <!-- 🏎️ Mobil 6 -->
+  <section>
+    <video autoplay muted loop>
+      <source src="PinDown.io_@tanya69tanya_1762233623.mp4" type="video/mp4">
+    </video>
+    <button class="control-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+  </section>
+
+  <!-- 🏎️ Mobil 7 -->
+  <section>
+    <video autoplay muted loop>
+      <source src="PinDown.io_@lhviing_1762234147.mp4" type="video/mp4">
+    </video>
+    <button class="control-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+  </section>
+
+  
+  <!-- 🔊 Tombol suara -->
+  <button id="soundBtn"><i class="fa-solid fa-volume-xmark"></i> Turn On Sound</button>
+
+  <script>
+    const soundBtn = document.getElementById('soundBtn');
+    const videos = document.querySelectorAll('video');
+    const playBtns = document.querySelectorAll('.control-btn');
+    let soundOn = false;
+
+    // 🎧 Tombol suara global
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      videos.forEach(v => v.muted = !soundOn);
+      soundBtn.innerHTML = soundOn
+        ? '<i class="fa-solid fa-volume-high"></i> Sound On'
+        : '<i class="fa-solid fa-volume-xmark"></i> Turn On Sound';
+    });
+
+    // 🎬 Tombol Play/Pause per video
+    playBtns.forEach((btn, index) => {
+      const video = videos[index];
+      btn.addEventListener('click', () => {
+        if (video.paused) {
+          video.play();
+          btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
+        } else {
+          video.pause();
+          btn.innerHTML = '<i class="fa-solid fa-play"></i> Play';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
